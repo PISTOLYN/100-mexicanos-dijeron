@@ -799,7 +799,11 @@ function keyBtn(get, set) {
       capture = null;
       if (code !== 'Escape') {
         const dup = findKeyUse(code, get);
-        if (dup) toast('⚠ Esa tecla ya se usa en: ' + dup, 3500);
+        if (dup) {
+          toast('⚠ Esa tecla ya se usa en: ' + dup + '. Elige una tecla diferente.', 3500);
+          renderMenu();
+          return;
+        }
         set(code);
         persist();
       }
