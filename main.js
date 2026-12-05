@@ -29,7 +29,7 @@ function createWindow() {
       autoplayPolicy: 'no-user-gesture-required'
     }
   });
-  win.loadFile(path.join(__dirname, 'src', 'index.html'));
+  win.loadFile(path.join(__dirname, 'index.html'));
 }
 
 if (!app.requestSingleInstanceLock()) {
