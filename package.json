@@ -1,9 +1,9 @@
 {
   "name": "100-mexicanos-dijeron",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Juego de concurso estilo 100 Mexicanos Dijeron con pulsadores, marquesina, comandos de voz y todo editable.",
   "main": "main.js",
-  "author": "Tu Nombre <tu-correo@ejemplo.com>",
+  "author": "Daniel Leon",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
@@ -12,31 +12,30 @@
     "dist:ia32": "electron-builder --win --ia32 --publish never"
   },
   "build": {
-    "appId": "com.tuusuario.cienmexicanosdijeron",
+    "appId": "com.desafioslocos.cienmexicanosdijeron",
     "productName": "100 Mexicanos Dijeron",
     "files": [
       "main.js",
       "preload.js",
-      "src/**/*"
+      "index.html",
+      "preguntas.js",
+      "sounds/**/*",
+      "skins/**/*"
     ],
     "win": {
       "target": [
         {
           "target": "nsis",
-          "arch": [
-            "x64",
-            "ia32"
-          ]
+          "arch": ["x64", "ia32"]
         }
       ],
-      "artifactName": "100-Mexicanos-Dijeron-Setup-${version}.${ext}"
+      "artifactName": "100-Mexicanos-Dijeron-Setup-${version}-${arch}.${ext}"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "perMachine": false,
-      "createDesktopShortcut": true,
-      "buildUniversalInstaller": true
+      "createDesktopShortcut": true
     }
   },
   "devDependencies": {
