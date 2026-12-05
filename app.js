@@ -1045,6 +1045,46 @@ async function init() {
   let loaded = null;
   try { loaded = await store.load(); } catch { /* primera vez */ }
   cfg = merge(makeDefaults(), loaded || {});
+
+  // Corregir configuraciones antiguas que hayan guardado una misma tecla
+  // para más de un jugador o acción. Se conserva la primera y se reasignan
+  // las duplicadas a una tecla libre.
+  {
+    const defaults = makeDefaults().keys;
+    const used = new Set();
+    let repaired = false;
+    const freeKey = () => {
+      const candidates = [
+        ...Array.from({ length: 12 }, (_, i) => 'F' + (i + 1)),
+        ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((x) => 'Key' + x),
+        ...Array.from({ length: 10 }, (_, i) => 'Digit' + i)
+      ];
+      return candidates.find((x) => !used.has(normCode(x))) || 'F12';
+    };
+    const keepUnique = (value, fallback) => {
+      let code = normCode(value);
+      if (!code || used.has(code)) {
+        code = normCode(fallback);
+        if (!code || used.has(code)) code = freeKey();
+        repaired = true;
+      }
+      used.add(code);
+      return code;
+    };
+    ACTIONS.forEach(([id]) => {
+      cfg.keys.actions[id] = keepUnique(cfg.keys.actions[id], defaults.actions[id]);
+    });
+    for (const team of ['A', 'B']) {
+      for (let i = 0; i < 5; i++) {
+        cfg.keys[team][i] = keepUnique(cfg.keys[team][i], defaults[team][i]);
+      }
+    }
+    if (repaired) {
+      try { localStorage.setItem('cmd_config', JSON.stringify(cfg)); } catch {}
+      if (window.api?.saveConfig) window.api.saveConfig(cfg);
+    }
+  }
+
   // los skins incluidos siempre se mantienen originales
   DEFAULT_SKINS.forEach((s) => {
     const i = cfg.skins.findIndex((x) => x.id === s.id);
