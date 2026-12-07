@@ -26,8 +26,11 @@ jobs:
       - name: Instalar dependencias
         run: npm install --no-audit --no-fund
 
-      - name: Crear instaladores de 32 y 64 bits
-        run: npm run dist
+      - name: Crear instalador de Windows 64 bits
+        run: npm run dist:x64
+
+      - name: Crear instalador de Windows 32 bits
+        run: npm run dist:ia32
 
       - name: Publicar instaladores separados como artefactos
         uses: actions/upload-artifact@v4
