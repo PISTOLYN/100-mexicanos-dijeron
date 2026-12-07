@@ -106,6 +106,21 @@ body{background:radial-gradient(ellipse at 50% 45%,#1764ec 0%,#073aa8 48%,#02072
  #xs{min-height:42px;font-size:36px!important}
 }
 
+
+/* ===== MARQUESINA LED Y PULSADORES ILUMINADOS ===== */
+#title{min-height:clamp(42px,6.5vw,76px);display:flex;align-items:center;justify-content:center;padding:4px 12px 9px;margin:0 auto;width:100%;font-family:"Courier New",monospace;font-weight:900;font-size:clamp(21px,4vw,52px);letter-spacing:clamp(1px,.5vw,7px);color:#fff;text-transform:uppercase;background:linear-gradient(90deg,#08051b,#02030d 18%,#02030d 82%,#08051b);border-bottom:2px solid #17133c;text-shadow:0 0 3px #fff,0 0 7px #ff39b9,0 0 14px #b42aff,0 0 22px #167bff;animation:ledFlicker 4s infinite steps(1)}
+@keyframes ledFlicker{0%,94%,96%,100%{opacity:1}95%{opacity:.88}}
+#center{overflow:visible}
+#marqueeBulbs{position:absolute;inset:-15px;z-index:7;pointer-events:none;border-radius:42px}
+#marqueeBulbs .bulb{position:absolute;width:clamp(7px,.9vw,13px);height:clamp(7px,.9vw,13px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#ffe9a1 24%,#ffb52d 50%,#9b3b00 78%);box-shadow:0 0 4px 2px #fff3b0,0 0 10px 4px #ffb52d;opacity:.3;animation:bulbStep 3.2s infinite linear;animation-delay:calc(var(--i)*-.05s)}
+@keyframes bulbStep{0%,5%{opacity:1;filter:brightness(1.8);box-shadow:0 0 5px 3px #fff,0 0 17px 8px #ffd04b}8%,100%{opacity:.28;filter:brightness(.7);box-shadow:0 0 3px 1px #ffce62}}
+.team{position:relative;transition:box-shadow .18s,border-color .18s,filter .18s,transform .18s}
+.team.rojo.ctl{border-color:#ff3048!important;box-shadow:0 0 0 4px #ffb0b9,0 0 18px 8px #ff102d,0 0 45px 18px #ff102d,inset 0 0 25px #ff334c!important;filter:brightness(1.32) saturate(1.35);transform:scale(1.025)}
+.team.azul.ctl{border-color:#35c5ff!important;box-shadow:0 0 0 4px #b4edff,0 0 18px 8px #078bff,0 0 45px 18px #078bff,inset 0 0 25px #238fff!important;filter:brightness(1.35) saturate(1.4);transform:scale(1.025)}
+.team.rojo.ctl .score{border-color:#ff3048;box-shadow:0 0 18px #ff173b,inset 0 0 15px #ff3048}
+.team.azul.ctl .score{border-color:#35c5ff;box-shadow:0 0 18px #078bff,inset 0 0 15px #238fff}
+@media(max-width:700px){#marqueeBulbs{inset:-9px}#title{letter-spacing:1px}}
+
 </style></head>
 <body data-skin="clasico">
 <div id="intro"><div class="logo">★ 100 ★<b id="iT">MEXICANOS</b></div><div class="sub" id="iC"></div><div class="blink">PRESIONA CUALQUIER TECLA O HAZ CLIC PARA EMPEZAR</div></div>
@@ -113,7 +128,7 @@ body{background:radial-gradient(ellipse at 50% 45%,#1764ec 0%,#073aa8 48%,#02072
   <div id="title"></div>
   <div id="main">
     <div class="team azul" id="tA"><h2 id="nA"></h2><div class="score" id="sA">0</div></div>
-    <div id="center"><div id="info"><span id="inR"></span><span id="inB"></span></div><div id="qtxt"></div><div id="board"></div><div class="xs" id="xs" style="text-align:center"></div></div>
+    <div id="center"><div id="marqueeBulbs" aria-hidden="true"></div><div id="info"><span id="inR"></span><span id="inB"></span></div><div id="qtxt"></div><div id="board"></div><div class="xs" id="xs" style="text-align:center"></div></div>
     <div class="team rojo" id="tR"><h2 id="nR"></h2><div class="score" id="sR">0</div></div>
   </div>
   <div id="bar"></div>
@@ -237,5 +252,17 @@ function saveQ(){const p=fromTxt($('#eQ').value),m=$('#eM').value.split(',').map
  if(!p.length)return alert('Sin preguntas válidas');Object.assign(C,{titulo:$('#eT').value,credito:$('#eC').value,equipoAzul:$('#eA').value,equipoRojo:$('#eR').value,preguntas:p,multiplicadores:m.length?m:[1]});save();fresh();render();alert('Guardado ✔ (el juego se reinició)')}
 function exportJ(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,2)],{type:'application/json'}));a.download='mis-preguntas.json';a.click()}
 function importJ(f){if(!f)return;f.text().then(t=>{try{C=Object.assign(C,JSON.parse(t));save();fresh();render();menuPreguntas()}catch(e){alert('JSON inválido')}})}
+
+function setupMarqueeBulbs(){
+ const host=$('#marqueeBulbs');if(!host||host.childElementCount)return;
+ const pts=[],n=16;
+ for(let i=0;i<n;i++)pts.push([4+(92*i/(n-1)),2]);
+ for(let i=1;i<n;i++)pts.push([98,4+(92*i/(n-1))]);
+ for(let i=1;i<n;i++)pts.push([96-(92*i/(n-1)),98]);
+ for(let i=1;i<n-1;i++)pts.push([2,96-(92*i/(n-1))]);
+ pts.forEach(([x,y],i)=>{const b=document.createElement('span');b.className='bulb';b.style.left=x+'%';b.style.top=y+'%';b.style.setProperty('--i',i);host.appendChild(b)});
+}
+setupMarqueeBulbs();
+
 applySkin();
 </script></body></html>
