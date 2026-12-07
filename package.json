@@ -7,9 +7,9 @@
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win --x64 --ia32 --publish never",
-    "dist:x64": "electron-builder --win --x64 --publish never",
-    "dist:ia32": "electron-builder --win --ia32 --publish never"
+    "dist": "npm run dist:x64 && npm run dist:ia32",
+    "dist:x64": "electron-builder --win nsis --x64 --publish never",
+    "dist:ia32": "electron-builder --win nsis --ia32 --publish never"
   },
   "build": {
     "appId": "com.desafioslocos.cienmexicanosdijeron",
@@ -25,8 +25,7 @@
     "win": {
       "target": [
         {
-          "target": "nsis",
-          "arch": ["x64", "ia32"]
+          "target": "nsis"
         }
       ],
       "artifactName": "100-Mexicanos-Dijeron-Setup-${version}-${arch}.${ext}"
@@ -36,7 +35,8 @@
       "allowToChangeInstallationDirectory": true,
       "perMachine": false,
       "createDesktopShortcut": true
-    }
+    },
+    "compression": "maximum"
   },
   "devDependencies": {
     "electron": "^33.2.0",
