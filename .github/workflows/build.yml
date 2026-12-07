@@ -3,6 +3,8 @@ name: Compilar instaladores de Windows
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - 'v*'
 
@@ -38,10 +40,10 @@ jobs:
           retention-days: 30
 
       - name: Publicar instaladores directos en GitHub Releases
-        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.event_name == 'workflow_dispatch' && 'v1.0.1' || github.ref_name }}
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.1' }}
           name: 100 Mexicanos Dijeron v1.0.1
           target_commitish: main
           files: |
@@ -50,3 +52,4 @@ jobs:
           draft: false
           prerelease: false
           make_latest: true
+          overwrite_files: true
